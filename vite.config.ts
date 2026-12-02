@@ -8,6 +8,11 @@ export default defineConfig({
     react(),
     crx({ manifest }),
   ],
+  server: {
+    host: '127.0.0.1',
+    port: 5174,
+    cors: true,
+  },
   build: {
     rollupOptions: {
       input: {

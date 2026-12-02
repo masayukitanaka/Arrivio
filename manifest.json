@@ -5,7 +5,8 @@
   "description": "See drive times to your important places while browsing real estate listings.",
   "permissions": ["storage"],
   "host_permissions": [
-    "https://api.mapbox.com/*"
+    "https://api.mapbox.com/*",
+    "https://routes.googleapis.com/*"
   ],
   "background": {
     "service_worker": "src/background/service-worker.ts",

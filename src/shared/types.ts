@@ -14,7 +14,7 @@ export interface ETAResult {
   mode: TransportMode
 }
 
-export type TransportMode = 'driving' | 'walking' | 'cycling'
+export type TransportMode = 'driving' | 'walking' | 'cycling' | 'transit'
 
 export interface ArrivioSettings {
   enabled: boolean

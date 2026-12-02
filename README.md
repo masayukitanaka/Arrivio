@@ -45,10 +45,11 @@ Load the extension in Chrome:
 
 ### Production build
 
-Create a `.env` file in the project root with your MapBox token:
+Create a `.env` file in the project root with your MapBox token. Add a Google Maps API key (with the Routes API enabled) too if you want transit ETAs:
 
 ```
 VITE_MAPBOX_TOKEN=pk.eyJ1Ijoi...
+VITE_GOOGLE_MAPS_API_KEY=AIzaSy...
 ```
 
 Then build:

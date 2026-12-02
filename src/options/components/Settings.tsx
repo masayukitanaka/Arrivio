@@ -6,6 +6,7 @@ const MODES: { value: TransportMode; label: string }[] = [
   { value: 'driving', label: 'Drive' },
   { value: 'walking', label: 'Walk' },
   { value: 'cycling', label: 'Bike' },
+  { value: 'transit', label: 'Transit' },
 ]
 
 export function Settings() {

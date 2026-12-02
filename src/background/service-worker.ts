@@ -36,7 +36,7 @@ async function handleGetETAs(address: string): Promise<GetETAsResponse> {
       }
     }
 
-    const cached = await getCachedETAs(geocoded.lat, geocoded.lng)
+    const cached = await getCachedETAs(geocoded.lat, geocoded.lng, settings.transportMode)
     if (cached) {
       return { type: 'GET_ETAS_RESPONSE', etas: cached }
     }
@@ -51,7 +51,7 @@ async function handleGetETAs(address: string): Promise<GetETAsResponse> {
       settings.places,
       settings.transportMode,
     )
-    await setCachedETAs(geocoded.lat, geocoded.lng, etas)
+    await setCachedETAs(geocoded.lat, geocoded.lng, settings.transportMode, etas)
 
     return { type: 'GET_ETAS_RESPONSE', etas }
   } catch (err) {

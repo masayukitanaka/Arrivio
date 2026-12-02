@@ -1,4 +1,5 @@
 import type { ArrivioSettings, Place } from './types'
+import { clearETACache } from './cache'
 
 const DEFAULT_SETTINGS: ArrivioSettings = {
   enabled: true,
@@ -25,6 +26,7 @@ export async function getPlaces(): Promise<Place[]> {
 
 export async function savePlaces(places: Place[]): Promise<void> {
   await saveSettings({ places })
+  await clearETACache()
 }
 
 export async function addPlace(place: Place): Promise<void> {

@@ -1,4 +1,5 @@
 import type { GeocodingResult, TransportMode, ETAResult, Place } from './types'
+import { getTransitDirections } from './google-routes'
 
 const MAPBOX_BASE = 'https://api.mapbox.com'
 const MAPBOX_TOKEN = import.meta.env.VITE_MAPBOX_TOKEN as string
@@ -32,6 +33,10 @@ export async function getDirections(
   toLng: number,
   mode: TransportMode = 'driving',
 ): Promise<{ durationMinutes: number; distanceKm: number } | null> {
+  if (mode === 'transit') {
+    return getTransitDirections(fromLat, fromLng, toLat, toLng)
+  }
+
   if (!MAPBOX_TOKEN) return null
 
   const profile = mode === 'driving' ? 'driving-traffic' : mode
